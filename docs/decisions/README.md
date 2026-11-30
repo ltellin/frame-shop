@@ -21,6 +21,7 @@ Records so far:
 - [`0010-moulding-lumber-sources-as-tables.md`](0010-moulding-lumber-sources-as-tables.md)
 - [`0011-extra-rate-combines-flat-and-per-length.md`](0011-extra-rate-combines-flat-and-per-length.md)
 - [`0012-moulding-diagram-convention.md`](0012-moulding-diagram-convention.md)
+- [`0013-artwork-optional-and-non-artwork-framed-objects.md`](0013-artwork-optional-and-non-artwork-framed-objects.md)
 
 ## When to add a record
 

@@ -128,8 +128,16 @@ stages are not collapsed.
   `docs/decisions/0009-length-chop-join-order-form.md`. Open and *expected*
   follow-up: Offering getting its own Length/Chop price points. **Implemented**
   — see `backend/frameshop_pricing/engine.py`.
-- Phase 7 (Artwork): started, paused mid-SPECIFY for the Phase 1–6
-  implementation push. Not finalized.
+- Phase 7 (Artwork): resumed 2026-11-30. Two of its open questions are now
+  **settled** (first pass) — Artwork is never required at any business
+  boundary (not even production), and a non-artwork framed object (a mirror)
+  is represented as `Product`, priced by area, not as Artwork or a new
+  concept. Artwork's defining responsibility is recording a storage location
+  for the physical piece while it's held at the shop. See
+  `docs/decisions/0013-artwork-optional-and-non-artwork-framed-objects.md`.
+  Still open: Artwork's remaining attribute shape (kind, dimensions,
+  condition/handling notes, images) — **owner decided 2026-11-30 to pause here
+  for now**; good enough for a first pass, revisit the schema later.
 - Phases 8+: not started.
 - **2026-10-17 — second deliberate sequence deviation.** The owner asked to
   pull a **shop-managed lumber stock table** out of its originally-planned
