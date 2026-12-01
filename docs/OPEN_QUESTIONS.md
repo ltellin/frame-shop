@@ -143,10 +143,13 @@ Still open:
 
 ## Artwork / framed objects
 
-22. Can a Design describe products such as **mirrors** that contain no customer
-    Artwork, and if so, what concept represents the thing contained / presented
-    by the frame?
-23. Does **Artwork** need to exist before acceptance, or only before production?
+Whether Artwork is ever required, and what represents a non-artwork framed
+object (a mirror), are **settled** (first pass) — see
+[`decisions/0013-artwork-optional-and-non-artwork-framed-objects.md`](decisions/0013-artwork-optional-and-non-artwork-framed-objects.md).
+Artwork is never required, at any business boundary; a non-artwork framed
+object is a `Product`, priced by area. Still open: the rest of Artwork's
+attribute shape (kind, dimensions, condition/handling notes, images) — see
+`domain/artwork.md`.
 
 ## Business boundaries
 

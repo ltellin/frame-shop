@@ -53,7 +53,10 @@ pieces that combine into one configuration:
         +-- (future) other components
 
       Design  -- optionally -->  Customer
-      Design  -- optionally -->  Artwork  (or another framed object — e.g. a mirror)
+      Design  -- optionally -->  Artwork  (customer-supplied piece)
+      Design  -- optionally -->  Product  (a non-artwork framed object the
+                                            shop sells, e.g. a mirror — priced
+                                            by area; see ADR 0013)
 ```
 
 ### Later commercial / production boundaries
@@ -79,7 +82,8 @@ pieces that combine into one configuration:
 - Arrows do **not** indicate a required creation order.
 - A Design may exist with **no Customer**.
 - A Design may exist with **no Artwork** (mirrors and other framed products have
-  none).
+  none — they're a `Product` instead; see ADR 0013). Artwork is never required,
+  at any business boundary, not even production.
 - A DesignMoulding may exist with **no Offering**.
 - Offerings are **optional** standard starting configurations, not prerequisites
   for custom fabrication.
@@ -108,7 +112,7 @@ term appearing here is not a commitment to a table.
 | Term | Working definition |
 |---|---|
 | **Customer** | A person or business the shop does work for. May be retail or trade. |
-| **Artwork** / **Piece** | The physical thing being framed, or its stand-in. Some Designs have none (empty frame, mirror, loose mats, material sale). |
+| **Artwork** / **Piece** | Customer-supplied physical thing being framed, or its stand-in. Needs a storage location while held at the shop. Never required — a Design may have none (empty frame, mirror, loose mats, material sale); a non-artwork framed object like a mirror is a `Product` instead. |
 | **Design** | The editable framing specification being explored or developed. Independently meaningful: can exist anonymous, unattached, and be discarded without ever becoming an Order. |
 | **DesignMoulding** | The actual moulding configuration selected for one Design — a Moulding + Material + Finish + Extras + joinery method, optionally sourced from an Offering, plus design-specific dimensions (including the float gap for float frames) and a live price result. |
 | **Moulding** | A **geometry / fabrication specification** for a frame profile: type (STANDARD / FLOAT), face width, overall height, the STANDARD rabbet (depth + height) or the FLOAT internal height + board thickness, and **tooling work** (a 1–8 Fibonacci estimate of milling effort). **Not** species, finish, embellishment, joinery, stock, price, or a finished configuration. |
@@ -117,7 +121,7 @@ term appearing here is not a commitment to a table.
 | **Finish** | How the chosen material is surface-treated (natural, oil, stain, paint, lacquer, ebonized, …). Belongs to the configuration layer, not to Moulding. |
 | **Extra** | An optional embellishment or fabrication addition (carving, inlay, …). Zero or more per DesignMoulding. Does **not** by itself make a frame "custom" — an Offering may include Extras. |
 | **Offering** | A deliberately curated, repeatable shop-standard configuration: Moulding + Material + Finish + Extras. Commercially and operationally meaningful (batching, stock, standard pricing, marketing). **Not** merely a UI preset. |
-| **Product** | A catalog entry for a bought-in good from a vendor (glazing, mat board, possibly manufacturer moulding). Commercial/vendor data. |
+| **Product** | A catalog entry for a bought-in good from a vendor (glazing, mat board, possibly manufacturer moulding) — or a non-artwork framed object a Design sells directly, like a mirror, priced by area. Commercial/vendor data. |
 | **Vendor** | A source of bought-in products, and eventually lumber suppliers. |
 | **Strainer** | An internal support frame fitted behind a visible frame when the moulding alone can't structurally carry the piece. A **separate, unresolved** concept — **not** a Moulding. |
 | **Order** | The customer-facing commercial transaction. Occurs at a commercial boundary after one or more Designs are accepted. |

@@ -15,6 +15,14 @@ Note: the shop's own **milled moulding** is modelled through
 through Product. How bought-in manufacturer moulding relates to that model is an
 open question.
 
+**Forward note (from Phase 7, not Phase 15 work):** a Design's framed object
+can itself be a Product with no customer Artwork at all — e.g. a **mirror**.
+Pricing for that case (and expected for glazing too) is by **area**: a
+square-footage rate with a minimum-square-footage charge, the same shape as
+Finish's per-linear-foot base/marginal rates (`finish.md`) but per square
+foot. Not implemented, no rates set — see
+[`../decisions/0013-artwork-optional-and-non-artwork-framed-objects.md`](../decisions/0013-artwork-optional-and-non-artwork-framed-objects.md).
+
 # Responsibilities
 
 _TBD._ Likely: identify a purchasable item, carry vendor pricing and
