@@ -22,6 +22,8 @@ Records so far:
 - [`0011-extra-rate-combines-flat-and-per-length.md`](0011-extra-rate-combines-flat-and-per-length.md)
 - [`0012-moulding-diagram-convention.md`](0012-moulding-diagram-convention.md)
 - [`0013-artwork-optional-and-non-artwork-framed-objects.md`](0013-artwork-optional-and-non-artwork-framed-objects.md)
+- [`0014-float-rabbet-and-float-reveal-rename.md`](0014-float-rabbet-and-float-reveal-rename.md)
+- [`0015-design-component-stack.md`](0015-design-component-stack.md)
 
 ## When to add a record
 
@@ -39,6 +41,8 @@ Lightweight ADR style:
 ```
 # NNNN — Title
 
+Type: <optional — see note below>
+
 ## Context
 What situation forced a decision. What constraints applied.
 
@@ -51,3 +55,9 @@ What else was on the table and why it lost.
 ## Consequences
 What this makes easier, what it makes harder, what it commits us to.
 ```
+
+The optional `Type:` line (right under the title) flags a decision about
+the **shape of the domain model itself** — as opposed to settling a rate,
+a representation mechanic, or a scope boundary. Most records have no
+`Type:` line; add one only when it's genuinely that kind of decision (first
+used in 0015).

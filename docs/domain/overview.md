@@ -52,6 +52,11 @@ pieces that combine into one configuration:
         +-- (future) DesignMounting
         +-- (future) other components
 
+      These components are organized as a layered stack (DesignStack ->
+      DesignLayer -> Occupant), from the wall side outward — see
+      design.md and ADR 0015. A frame moulding wraps the stack's
+      perimeter rather than occupying a layer itself.
+
       Design  -- optionally -->  Customer
       Design  -- optionally -->  Artwork  (customer-supplied piece)
       Design  -- optionally -->  Product  (a non-artwork framed object the
@@ -114,7 +119,7 @@ term appearing here is not a commitment to a table.
 | **Customer** | A person or business the shop does work for. May be retail or trade. |
 | **Artwork** / **Piece** | Customer-supplied physical thing being framed, or its stand-in. Needs a storage location while held at the shop. Never required — a Design may have none (empty frame, mirror, loose mats, material sale); a non-artwork framed object like a mirror is a `Product` instead. |
 | **Design** | The editable framing specification being explored or developed. Independently meaningful: can exist anonymous, unattached, and be discarded without ever becoming an Order. |
-| **DesignMoulding** | The actual moulding configuration selected for one Design — a Moulding + Material + Finish + Extras + joinery method, optionally sourced from an Offering, plus design-specific dimensions (including the float gap for float frames) and a live price result. |
+| **DesignMoulding** | The actual moulding configuration selected for one Design — a Moulding + Material + Finish + Extras + joinery method, optionally sourced from an Offering, plus design-specific dimensions (including `float_reveal` for float frames) and a live price result. |
 | **Moulding** | A **geometry / fabrication specification** for a frame profile: type (STANDARD / FLOAT), face width, overall height, the STANDARD rabbet (depth + height) or the FLOAT internal height + board thickness, and **tooling work** (a 1–8 Fibonacci estimate of milling effort). **Not** species, finish, embellishment, joinery, stock, price, or a finished configuration. |
 | **Material** | What a moulding is made from — a small controlled list of wood species (maple, poplar, white oak, red oak, walnut, sapele, ash, cherry). Belongs to DesignMoulding, not Moulding. |
 | **Lumber** | The rough stock the shop buys to mill its own mouldings — a species at a nominal thickness — and its current price. Reference data, periodically updated, kept separate from transaction history. |

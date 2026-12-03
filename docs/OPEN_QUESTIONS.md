@@ -32,8 +32,13 @@ Still open:
 3. How is bought-in **manufacturer moulding** (Roma, Omega, …) represented
    relative to this geometry-first, shop-milled model — a Moulding with an
    external source, a Product, or something else?
-4. Can a float **Offering** pin its own gap (a fixed reveal for a standard float
-   product), or is the float gap only ever defaulted per DesignMoulding?
+4. Can a float **Offering** pin its own `float_reveal` (a fixed reveal for a
+   standard float product), or is it only ever defaulted per DesignMoulding?
+
+Also still open (not separately numbered, see `domain/moulding.md`): the
+exact FLOAT-rabbet field shape, now that ADR 0014 revised ADR 0001's "no
+rabbet" claim — one field, or a depth + height pair paralleling STANDARD's
+rabbet? Relationship to `float board thickness` / `internal height`?
 
 ## Material / lumber
 
@@ -125,11 +130,14 @@ Still open:
 
 ## Design & framing components
 
-15. How should **multiple DesignMouldings in one Design** express their spatial /
-    structural relationship (build-up: outer frame + inner liner) — without a
-    generic node/edge graph?
-16. How should a Design preserve enough structure to derive **both** the
-    outward-to-inward representation **and** the exploded schematic?
+How multiple components in one Design express their spatial / structural
+relationship, and how that structure preserves enough to derive **both**
+the outward-to-inward representation **and** the exploded schematic, are
+**settled** (first pass) — a layered `DesignStack` / `DesignLayer` /
+`Occupant` model, not a generic node/edge graph — see
+[`decisions/0015-design-component-stack.md`](decisions/0015-design-component-stack.md)
+and [`domain/design.md`](domain/design.md). Still open:
+
 17. What is the **base reference** a Design's structure is built around (piece
     size / sight size / glass size / frame rabbet), and is it fixed or
     switchable?

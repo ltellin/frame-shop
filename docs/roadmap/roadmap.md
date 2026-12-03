@@ -138,7 +138,26 @@ stages are not collapsed.
   Still open: Artwork's remaining attribute shape (kind, dimensions,
   condition/handling notes, images) — **owner decided 2026-11-30 to pause here
   for now**; good enough for a first pass, revisit the schema later.
-- Phases 8+: not started.
+- Phase 8 (Design): its component **structure** is **settled** (first
+  pass) — a layered `DesignStack` → `DesignLayer` → `Occupant` model (depth
+  index + in-plane sub-position, auto-scaling footprint, spacer
+  auto-position, frame mouldings wrapping the stack's perimeter rather than
+  occupying a layer) — see
+  `docs/decisions/0015-design-component-stack.md`. This also resolves
+  Phase 9's core question for the same reason (see below). Still open:
+  the base reference the structure is built around (piece/sight/glass/
+  rabbet size); lifecycle states (draft/held/quoted/accepted/discarded/
+  archived); the snapshot mechanism. The visualizer (cross-section + head-on
+  views) is explicitly deferred — the owner wants the data representation
+  solid first.
+- Phase 9 (Design ↔ multiple framing components relationship): **settled**
+  (first pass) by the same `DesignStack` model above — not a separate
+  mechanism. A necessary correction to FLOAT moulding geometry came out of
+  this work: FLOAT mouldings do have a rabbet after all (revises ADR
+  0001), and `float gap` is renamed to `float_reveal` — see
+  `docs/decisions/0014-float-rabbet-and-float-reveal-rename.md`. Still
+  open: the exact FLOAT-rabbet field shape.
+- Phases 10+: not started.
 - **2026-10-17 — second deliberate sequence deviation.** The owner asked to
   pull a **shop-managed lumber stock table** out of its originally-planned
   Phase 15 slot and implement it immediately — named stock profiles seeded

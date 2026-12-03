@@ -79,3 +79,15 @@ one-off custom frame vs an amortized standard Offering.
 - Measurement storage type (decimal inches assumed) is not settled here.
 - If bought-in manufacturer moulding is added later, it must be reconciled with
   this shop-milled, geometry-first model (open question).
+
+## Correction (2026-12-03) — superseded in part by ADR 0014
+
+**The "FLOAT moulding has no rabbet" claim above is revised, not just
+reinterpreted.** A FLOAT moulding does have a small rabbet that the float
+board (or a solid panel) sits in — its exact depth is a production-facing
+fact the work order needs. `internal height` and `float board thickness`
+remain as originally defined. See
+[`0014-float-rabbet-and-float-reveal-rename.md`](0014-float-rabbet-and-float-reveal-rename.md).
+
+Also: **`float gap` is renamed to `float_reveal`** (same concept, same 1/4"
+default) — see the same ADR.

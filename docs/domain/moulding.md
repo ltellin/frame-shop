@@ -45,11 +45,14 @@ Moulding **type** currently has at least two major categories. More may be added
   backing).
 - **FLOAT** — float-frame geometry for stretched canvas: a visible gap around the
   canvas, with the canvas / stretcher assembly supported from behind (on a float
-  board) rather than by a front lip. A FLOAT moulding has **no rabbet**.
+  board, or a solid panel used in its place) rather than by a front lip. A FLOAT
+  moulding has its own small rabbet that the float board/panel sits in — see
+  [`../decisions/0014-float-rabbet-and-float-reveal-rename.md`](../decisions/0014-float-rabbet-and-float-reveal-rename.md).
 
 **Not all geometry fields are meaningful for all types.** A STANDARD moulding has
-a rabbet (depth + height); a FLOAT moulding has an internal height and a float
-board thickness instead, and no rabbet. Whether this becomes nullable fields,
+a rabbet (depth + height); a FLOAT moulding has an internal height, a float
+board thickness, and its own (differently-shaped, not yet fully specified)
+rabbet fact instead. Whether this becomes nullable fields,
 subtype models, separate geometry objects, or inheritance is **deliberately not
 decided** — see Open Questions. Document the domain distinction first.
 
@@ -115,16 +118,27 @@ here.
 
 ### FLOAT only
 
-- **internal height** — distance from the float board to the face of the
-  moulding (the depth of the well behind the canvas).
+- **internal height** — distance from the top of the rabbet (where the float
+  board's top surface sits once installed) to the face of the moulding (the
+  depth of the well behind the canvas). Determines how far the float frame
+  stands proud of the floated stack.
 - **float board thickness** — **default 3/8" (0.375).**
+- **rabbet** — a FLOAT moulding **does** have a small rabbet that the float
+  board (or a solid panel, used in its place) sits in — **revises ADR 0001's
+  "no rabbet" claim**, see
+  [`../decisions/0014-float-rabbet-and-float-reveal-rename.md`](../decisions/0014-float-rabbet-and-float-reveal-rename.md).
+  Its exact depth is primarily a **production / work-order fact** (the
+  woodshop needs it to size the float board/panel), not a day-to-day design
+  concern. **Exact field shape not yet decided** — one field, or a
+  depth + height pair paralleling STANDARD's rabbet — see Open Questions.
 
 ### Not on Moulding
 
-- **float gap** — the space between the edge of the artwork and the inside of the
-  moulding on a float frame (**default 1/4"**). This is *not* a moulding-level
-  fact, but a float frame's dimensions cannot be specified without it, so it
-  lives on [`DesignMoulding`](design-moulding.md).
+- **float_reveal** (renamed from "float gap" — ADR 0014) — the space between
+  the edge of the artwork and the inside of the moulding on a float frame
+  (**default 1/4"**). This is *not* a moulding-level fact, but a float frame's
+  dimensions cannot be specified without it, so it lives on
+  [`DesignMoulding`](design-moulding.md).
 
 ### Reference only (not a Moulding field)
 
@@ -211,7 +225,7 @@ itself (see "Not on Moulding" above).
 
 - **DesignMoulding** — references a Moulding as the chosen geometry. The
   DesignMoulding, not the Moulding, carries Material / Finish / Extras / joinery
-  method / size / float gap / milling orientation.
+  method / size / float_reveal / milling orientation.
 - **Offering** — references a Moulding as part of a standard configuration.
 - **Material, Finish, Extra, joinery method** — **not** directly related to
   Moulding. They attach at the DesignMoulding / Offering layer.
@@ -260,8 +274,9 @@ current lumber prices.
 
 - face width > 0 and overall height > 0.
 - A STANDARD moulding has a rabbet depth and a rabbet height; a FLOAT moulding
-  has an internal height and a float board thickness, and **no rabbet**. Which
-  fields are required depends on the type.
+  has an internal height, a float board thickness, and its own rabbet that the
+  float board/panel sits in (exact field shape not yet decided — see Open
+  Questions and ADR 0014). Which fields are required depends on the type.
 - `tooling work` ∈ {1, 2, 3, 5, 8}.
 - `waste factor` ≥ 1.0.
 - `id` is unique across the catalog and is the key `moulding_lumber_sources`
@@ -318,8 +333,14 @@ Still open, mirrored in [`../OPEN_QUESTIONS.md`](../OPEN_QUESTIONS.md):
    (amortized) pricing?
 3. How is bought-in manufacturer moulding represented relative to this
    geometry-first model?
-4. Can a float **Offering** pin its own gap (so a standard float product has a
-   fixed reveal), or is the float gap only ever defaulted per DesignMoulding?
+4. Can a float **Offering** pin its own `float_reveal` (so a standard float
+   product has a fixed reveal), or is it only ever defaulted per
+   DesignMoulding?
+
+Also still open (not separately numbered in `OPEN_QUESTIONS.md`): the exact
+FLOAT-rabbet field shape (ADR 0014) — one field, or a depth + height pair
+paralleling STANDARD's rabbet? How does it relate to the existing `float
+board thickness` and `internal height` fields?
 
 ---
 
@@ -343,12 +364,13 @@ def sight_size(glazing_w_in, glazing_h_in, rabbet_depth_in):
 
 
 def stack_fits(package_depth_in, rabbet_height_in):
-    # STANDARD only; FLOAT mouldings have no rabbet
+    # STANDARD only; FLOAT uses its own rabbet fact differently (not yet
+    # specified how "stack fits" applies there — see ADR 0014)
     return package_depth_in <= rabbet_height_in
 
 
-def float_finished_size(art_w_in, art_h_in, gap_in, face_width_in):
-    # FLOAT only: gap comes from the DesignMoulding, not the Moulding
-    return (art_w_in + 2 * gap_in + 2 * face_width_in,
-            art_h_in + 2 * gap_in + 2 * face_width_in)
+def float_finished_size(art_w_in, art_h_in, float_reveal_in, face_width_in):
+    # FLOAT only: float_reveal comes from the DesignMoulding, not the Moulding
+    return (art_w_in + 2 * float_reveal_in + 2 * face_width_in,
+            art_h_in + 2 * float_reveal_in + 2 * face_width_in)
 ```

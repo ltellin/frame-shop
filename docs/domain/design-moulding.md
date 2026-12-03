@@ -113,9 +113,10 @@ Tentative. Not a schema.
 - `source_offering` — optional reference; null for fully custom
 - design-specific dimensions (finished size / sight size / etc. — depends on how
   Design frames dimensions, which is not yet specified)
-- **float gap** — for a DesignMoulding whose Moulding is FLOAT, the space between
-  the edge of the artwork and the inside of the moulding. **Default 1/4".**
-  Required to specify a float frame's dimensions; irrelevant for STANDARD.
+- **float_reveal** (renamed from "float gap" — ADR 0014) — for a DesignMoulding
+  whose Moulding is FLOAT, the space between the edge of the artwork and the
+  inside of the moulding. **Default 1/4".** Required to specify a float frame's
+  dimensions; irrelevant for STANDARD.
 - **`non_offering_labor_charge`** (optional override, per foot) — only relevant
   once the DesignMoulding is priced as custom (`matches_source_offering()` is
   false — see [`pricing.md`](pricing.md)). Defaults from a shop-configured rate;
@@ -148,7 +149,7 @@ not any one moulding line — see [`pricing.md`](pricing.md).
   DesignMoulding has no meaning without its Design.
 - **Moulding / Material / Finish / Extra** — references one of the first three,
   zero-or-more of the last. Material, Finish, Extras, **joinery method**, the
-  **float gap**, and the **milling orientation** are carried here, not on the
+  **float_reveal**, and the **milling orientation** are carried here, not on the
   Moulding.
 - **Offering** — optional `source_offering`.
 - **Pricing** — a DesignMoulding is the primary unit the moulding pricing engine
@@ -228,15 +229,20 @@ flat-per-frame pricing; the price breakdown is structured, not a single number
 — see
 [`../decisions/0006-pricing-context-tooling-labor-joinery-and-markup.md`](../decisions/0006-pricing-context-tooling-labor-joinery-and-markup.md).
 
+**Settled** this round: how multiple components in one Design (including
+multiple DesignMouldings) express their spatial / structural relationship —
+a layered `DesignStack` / `DesignLayer` / `Occupant` model, a Design-level
+mechanism rather than something DesignMoulding solves on its own. See
+[`../decisions/0015-design-component-stack.md`](../decisions/0015-design-component-stack.md)
+and [`design.md`](design.md).
+
 Still open, mirrored in [`../OPEN_QUESTIONS.md`](../OPEN_QUESTIONS.md):
 
 - What exactly gets snapshotted at acceptance, and is the source Offering
   identity (and its `menu_price_per_foot` at the time) part of it?
-- How do multiple DesignMouldings in one Design express their spatial /
-  structural relationship (build-up: outer frame + liner)?
 - Can Moulding / Material / Finish be placeholders during early design?
-- Can a float **Offering** pin its own gap, or is the float gap only defaulted
-  per DesignMoulding?
+- Can a float **Offering** pin its own `float_reveal`, or is it only
+  defaulted per DesignMoulding?
 - Where does the **shop-default minimum footage** live within `PricingContext`
   precisely (its presence in `PricingContext` is settled; the surrounding
   shop-settings concept, if any, is not)?
